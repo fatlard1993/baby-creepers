@@ -27,7 +27,7 @@
 		"fabricloader": ">=${loaderVersion}",
 		"minecraft": "${minecraftDependency}",
 		"java": ">=25",
-		"pandorical": ">=15.16.0",
+		"pandorical": ">=15.17.0",
 		"fabric-api": "${fabricApiVersion}"
 	},
 	"custom": {
