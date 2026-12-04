@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Generate Baby Creepers' mod menu icon: a grown creeper's face in a fog of green spores, and a
-baby's beside it.
+"""Generate Baby Creepers' mod menu icon: four baby creepers coming up out of the lawn round a
+grown one, green spores drifting up from the grass.
 
-Both faces are cut from the vanilla creeper texture, so the icon cannot drift from what the game
-draws. The baby is exactly half the grown one, because half is what a baby is. The spores are a
-fixed scatter in the mod's own green (Spores.GREEN), so re-running produces identical bytes.
+Every creeper is the vanilla model seen from the front, its faces cut from the vanilla creeper
+texture where box UV puts them, so the icon cannot drift from what the game draws. The babies are
+exactly half the grown one, because half is what a baby is. The lawn is vanilla grass block and
+short grass; the spores are squares in the mod's own green (Spores.GREEN) at fixed spots, so
+re-running produces identical bytes.
 
 Usage: python3 generate_icon.py [path/to/minecraft.jar]
 """
@@ -193,10 +195,6 @@ def scale(pixels, n):
     return [[px for px in row for _ in range(n)] for row in pixels for _ in range(n)]
 
 
-def blank(size=16):
-    return [[CLEAR] * size for _ in range(size)]
-
-
 def stamp(sprite, art, left, top):
     """Lay art onto the sprite at (left, top); transparent source pixels leave
     the sprite alone."""
@@ -212,44 +210,89 @@ def crop(pixels, left, top, width, height):
 
 
 
-def here(path):
-    """A texture this mod ships, read from the repo rather than the jar."""
-    with open(os.path.join(HERE, path), "rb") as f:
-        return decode_png(f.read())
+def outline(canvas, colour):
+    """A one pixel rim round everything opaque, so a shape holds its edge when
+    the mod menu draws the icon at 32px."""
+    h, w = len(canvas), len(canvas[0])
+    out = [row[:] for row in canvas]
+    for y in range(h):
+        for x in range(w):
+            if canvas[y][x][3]:
+                continue
+            if any(0 <= y + dy < h and 0 <= x + dx < w and canvas[y + dy][x + dx][3]
+                   for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1))):
+                out[y][x] = colour
+    return out
 
 
-def sample(pixels, width, height):
-    """Nearest neighbour to any size, up or down. Pixel art is never smoothed."""
-    src_h, src_w = len(pixels), len(pixels[0])
-    return [[pixels[y * src_h // height][x * src_w // width] for x in range(width)]
-            for y in range(height)]
+def tint(pixels, colour):
+    return [[(p[0] * colour[0] // 255, p[1] * colour[1] // 255, p[2] * colour[2] // 255, p[3])
+             for p in row] for row in pixels]
 
 
-def fill(colour, size=16):
-    return [[colour] * size for _ in range(size)]
+def layer():
+    return [[CLEAR] * 128 for _ in range(128)]
 
 
-FOG = (22, 34, 24, 255)
-SPORE = (0x4F, 0xA8, 0x3D, 255)
-SPORE_DIM = (0x34, 0x6E, 0x2A, 255)
-FACE = (8, 8, 8, 8)      # the head's front, on the entity sheet: left, top, width, height
+SKY = (0x8E, 0xB4, 0xEC, 0xFF)
+RIM = (0x10, 0x1C, 0x10, 0xFF)
+GRASS = (0x91, 0xBD, 0x59)         # plains grass colour, as the inventory draws it
+SPORE = (0x4F, 0xA8, 0x3D)         # Spores.GREEN, the colour of the mod's dust particles
 
-# A hand-placed scatter, kept off the faces, so the icon is the same every run.
-SPORES = [(1, 1), (6, 2), (12, 1), (19, 3), (25, 1), (29, 5), (27, 10), (30, 15), (24, 14),
-          (1, 24), (4, 29), (9, 26), (14, 30), (2, 19), (17, 23), (13, 21), (29, 30), (22, 29)]
-DIM = [(3, 4), (16, 2), (22, 7), (28, 3), (26, 17), (6, 27), (11, 29), (1, 14), (18, 27), (30, 22)]
+
+def creeper_front():
+    """A creeper seen straight from the front, one pixel to a texel: the front
+    faces of its head (8x8), body (8x12) and two front legs (4x6 each), where
+    box UV puts them on the vanilla sheet. 8 wide, 26 tall."""
+    skin = vanilla("entity/creeper/creeper.png")
+    sprite = [[CLEAR] * 8 for _ in range(26)]
+    stamp(sprite, crop(skin, 8, 8, 8, 8), 0, 0)
+    stamp(sprite, crop(skin, 20, 20, 8, 12), 0, 8)
+    leg = crop(skin, 4, 20, 4, 6)
+    stamp(sprite, leg, 0, 20)
+    stamp(sprite, [row[::-1] for row in leg], 4, 20)
+    return sprite
+
+
+SPORE_LIGHT = (0x8C, 0xD8, 0x6A)
+
+GROUND = 108                        # the lawn's top row
+GROWN = (48, 4)                     # left edge, how deep its feet stand in the grass
+BABIES = [(6, 14), (28, 4), (84, 6), (106, 16)]   # each still part way under the lawn
+TUFTS = [0, 20, 76, 98]             # short grass round the babies, hiding where they come up
+# Spores, a fixed scatter of (left, top, size) drifting up from the grass either side.
+SPORES = [(2, 82, 4), (24, 74, 4), (16, 56, 2), (40, 62, 4), (30, 38, 2), (8, 30, 4),
+          (20, 12, 2), (100, 68, 4), (122, 80, 4), (118, 54, 2), (82, 58, 4), (92, 40, 2),
+          (112, 24, 4), (98, 8, 2), (44, 6, 6), (84, 22, 2)]
 
 
 def build_icon():
-    sprite = fill(FOG, 32)
-    for x, y in DIM:
-        sprite[y][x] = SPORE_DIM
-    for x, y in SPORES:
-        sprite[y][x] = SPORE
-    face = crop(vanilla("entity/creeper/creeper.png"), *FACE)
-    stamp(sprite, scale(face, 2), 3, 5)       # grown: 16 pixels
-    stamp(sprite, face, 21, 19)               # baby: 8, half of it
-    return scale(sprite, 4)
+    canvas = [[SKY] * 128 for _ in range(128)]
+
+    # Spores first, so they drift behind the creepers rather than speckle them.
+    for i, (x, y, size) in enumerate(SPORES):
+        colour = SPORE_LIGHT if i % 3 == 0 else SPORE
+        for dy in range(size):
+            for dx in range(size):
+                canvas[y + dy][x + dx] = colour + (255,)
+
+    creeper = creeper_front()
+    figures = layer()
+    stamp(figures, scale(creeper, 4), GROWN[0], GROUND - 104 + GROWN[1])
+    for x, sink in BABIES:
+        stamp(figures, scale(creeper, 2), x, GROUND - 52 + sink)
+    stamp(canvas, outline(figures, RIM), 0, 0)
+
+    # The lawn over their feet: a row of grass blocks, short grass in front.
+    ground = layer()
+    side = scale(vanilla("block/grass_block_side.png"), 2)
+    for x in range(0, 128, 32):
+        stamp(ground, side, x, GROUND)
+    stamp(canvas, outline(ground, RIM), 0, 0)
+    tuft = scale(tint(vanilla("block/short_grass.png"), GRASS), 2)
+    for x in TUFTS:
+        stamp(canvas, tuft, x, GROUND + 16 - 32)
+    return canvas
 
 
 if __name__ == "__main__":
