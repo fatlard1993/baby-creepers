@@ -3,6 +3,11 @@
 		"Baby creepers, grown from the lawn: creepers burst into spores instead of craters, and the grass they reach sprouts babies."
 	],
 	"versions": {
+		"1.0.3": [
+			"Needs Pandorical 15.17 or newer, the first that draws a mob in a mod's own shape, so an older one is refused at startup instead of failing as the first baby loads.",
+			"A mod menu icon: four baby creepers coming up out of the lawn round a grown one, green spores drifting up from the grass.",
+			"A shorter description: creepers burst into spores, and the lawn they reach sprouts baby creepers."
+		],
 		"1.0.2": [
 			"The blast test's witness block is glass, so the grass under it stays grass."
 		],
