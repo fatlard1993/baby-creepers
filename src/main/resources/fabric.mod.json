@@ -3,7 +3,7 @@
 	"id": "baby-creepers-justfatlard",
 	"version": "${version}",
 	"name": "Baby Creepers",
-	"description": "Baby creepers that grow out of the lawn: creepers burst into spores instead of craters, and the grass they reach sprouts babies",
+	"description": "Creepers burst into spores instead of craters, and the lawn they reach sprouts baby creepers",
 	"authors": [
 		"justfatlard"
 	],
