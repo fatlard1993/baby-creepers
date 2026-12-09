@@ -3,6 +3,9 @@
 		"Baby creepers, grown from the lawn: creepers burst into spores instead of craters, and the grass they reach sprouts babies."
 	],
 	"versions": {
+		"1.0.5": [
+			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+		],
 		"1.0.4": [
 			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
 		],
