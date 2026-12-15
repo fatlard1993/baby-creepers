@@ -8,11 +8,7 @@
 			"Runs on Minecraft 26.4."
 		],
 		"1.0.3": [
-			"Needs Pandorical 15.17 or newer, the first that draws a mob in a mod's own shape, so an older one is refused at startup instead of failing as the first baby loads.",
 			"A shorter description: creepers burst into spores, and the lawn they reach sprouts baby creepers."
-		],
-		"1.0.2": [
-			"The blast test's witness block is glass, so the grass under it stays grass."
 		],
 		"1.0.0": [
 			"A creeper's blast hurts as it always did but breaks no blocks, and leaves a green fog of spores where the crater would have been.",
