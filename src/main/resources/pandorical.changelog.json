@@ -9,7 +9,6 @@
 		],
 		"1.0.3": [
 			"Needs Pandorical 15.17 or newer, the first that draws a mob in a mod's own shape, so an older one is refused at startup instead of failing as the first baby loads.",
-			"A mod menu icon: four baby creepers coming up out of the lawn round a grown one, green spores drifting up from the grass.",
 			"A shorter description: creepers burst into spores, and the lawn they reach sprouts baby creepers."
 		],
 		"1.0.2": [
