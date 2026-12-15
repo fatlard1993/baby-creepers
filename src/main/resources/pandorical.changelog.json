@@ -1,6 +1,7 @@
 {
+	"group": "Creatures",
 	"overview": [
-		"Baby creepers, grown from the lawn: creepers burst into spores instead of craters, and the grass they reach sprouts babies."
+		"A creeper still hurts, but it no longer blows a hole in your wall: it bursts into spores, and the grass they reach may sprout a baby creeper. A golden dandelion keeps one small and friendly."
 	],
 	"versions": {
 		"1.0.5": [
