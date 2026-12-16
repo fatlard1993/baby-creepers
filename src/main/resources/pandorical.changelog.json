@@ -4,9 +4,6 @@
 		"A creeper still hurts, but it no longer blows a hole in your wall: it bursts into spores, and the grass they reach may sprout a baby creeper. A golden dandelion keeps one small and friendly."
 	],
 	"versions": {
-		"1.0.5": [
-			"Runs on Minecraft 26.4."
-		],
 		"1.0.0": [
 			"A creeper's blast hurts as it always did but breaks no blocks, and leaves a green fog of spores where the crater would have been.",
 			"Grass and tall grass the fog reaches is sometimes infected: it puffs spores, and a baby creeper hatches where it was, either a minute or two later or, as often, not until the next night. Break or mow it first and nothing hatches.",
