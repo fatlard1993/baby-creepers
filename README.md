@@ -1,6 +1,6 @@
 # Baby Creepers
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/baby-creepers"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/baby-creepers"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 Creepers have babies now, and they grow out of the lawn. A creeper bursts into a fog of spores instead of a crater: the blast still hurts, no block breaks, and the grass it reaches may sprout baby creepers, a minute or two later or the next night.
 
