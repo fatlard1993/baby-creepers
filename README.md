@@ -8,53 +8,21 @@ Creepers have babies now, and they grow out of the lawn. A creeper bursts into a
 
 A creeper going off is still the worst moment of your evening: the same hiss, the same blast, the same damage and knockback to everything nearby. What changes is what it leaves. There is no hole in your wall or your lawn. There is a green fog where the creeper stood, drifting and thinning for a few seconds, and somewhere in the grass around it the spores have taken.
 
-## The blast
+## What it does
 
-| | Before | Now |
-|---|---|---|
-| Damage and knockback | as vanilla | as vanilla |
-| Blocks | broken | none broken |
-| Afterwards | a crater | a green spore cloud the size of the blast, gone in six seconds |
-
-A charged creeper's blast is still twice the size, and so is its cloud. A creeper carrying potion effects still leaves its lingering potion cloud as well. The spore cloud itself hurts nothing.
-
-## Infected grass
-
-**Each grass block, short grass or tall grass the blast reaches has a one-in-twenty chance of being infected.** A grown creeper infects about one block on bare grass, two or three in a meadow of tall grass.
-
-**Infected grass puffs green spores** while it waits. Nothing else about it changes: it is still grass.
-
-**Then it hatches, on one of two clocks,** as often as each:
-
-- **Soon:** one to three minutes later.
-- **The next night:** it lies dormant in the grass until dark. Grass infected by day hatches that night; grass infected at night lets that night pass and hatches the next. A dormant meadow goes off over the first couple of minutes of dark, not all at once. Sleeping through the night only puts it off to the night after.
-
-When it hatches, a plant is eaten away, a grass block is eaten down to dirt, and a baby creeper stands where it was.
-
-**Break it, mow it or till it before then and nothing hatches.** The infection goes with the grass. On Peaceful, the spores die where they are.
-
-An infection in a part of the world nobody is near waits, and hatches when somebody comes back; a dormant one still counts the nights while it waits. Infections are saved with the world. In a world without nights (the daylight cycle switched off at noon), dormant grass never hatches.
-
-## Baby creepers
-
-| | Grown | Baby |
-|---|---|---|
-| Size and hitbox | 1 | half |
-| Health | 20 | 10 |
-| Speed | 1 | half again as fast |
-| Blast radius | 3 | 1.5 |
-
-A baby is the game's own creeper, so lightning charges one, cats scare it, and its blast spores too. Its smaller blast reaches less grass, which is what keeps babies from breeding faster than they die: on average a baby's spores hatch less than one more baby.
-
-**Babies grow up** after twenty minutes, as baby animals do, into an ordinary creeper at the same share of its health. A baby with a ceiling too low for a grown creeper waits until it has room.
-
-**A golden dandelion keeps a baby a baby, and makes it friendly.** Used on a baby creeper, it stops it growing (vanilla's sound and particles, the dandelion used up) and calms it. A friendly baby never goes after anyone, even someone who hits it, so it never hisses, and it no longer despawns. A second dandelion lets it go: it grows again, and it is a creeper again. Flint and steel still lights a friendly one.
-
-**For a baby for certain, use a creeper spawn egg on a creeper**, grown or baby. It hatches a baby, the way an egg used on a zombie hatches a baby zombie. A named egg names the baby, and survival uses the egg up. An egg used on the ground still makes a grown creeper.
+- **The blast still hurts, and breaks nothing.** Damage and knockback are as vanilla; where the crater would be, a green spore cloud the size of the blast is gone in six seconds.
+- **Grass the blast reaches may be infected**, one block in twenty, and hatches a baby creeper one to three minutes later or the next night. Break it, mow it or till it before then and nothing hatches.
+- **A baby creeper** is half the size and half the health of a grown one, half again as fast, with half the blast radius, and it grows up after twenty minutes.
+- **A golden dandelion keeps a baby a baby, and makes it friendly.** A creeper spawn egg used on a creeper hatches a baby for certain.
 
 ## What one looks like
 
 A baby creeper is shaped like a baby: a big head on a short body and stubby legs, 14 pixels tall. It keeps the creeper's own texture, walk and swell, and its charged glow when lightning strikes it.
+
+## Learn more
+
+- [The blast and infected grass](docs/blast-and-grass.md): the blast before and now, how much grass a creeper infects, the two clocks it hatches on, and what stops it.
+- [Baby creepers](docs/babies.md): a baby beside a grown creeper, growing up, the golden dandelion, and hatching one from a spawn egg.
 
 ## For server owners
 
