@@ -4,6 +4,8 @@
 
 Creepers have babies now, and they grow out of the lawn. A creeper bursts into a fog of spores instead of a crater: the blast still hurts, no block breaks, and the grass it reaches may sprout baby creepers, a minute or two later or the next night.
 
+![A grown creeper and three baby creepers standing in a meadow, a green spore cloud drifting in the grass behind them](screenshots/creeper-family.jpg)
+
 A creeper going off is still the worst moment of your evening: the same hiss, the same blast, the same damage and knockback to everything nearby. What changes is what it leaves. There is no hole in your wall or your lawn. There is a green fog where the creeper stood, drifting and thinning for a few seconds, and somewhere in the grass around it the spores have taken.
 
 ## The blast

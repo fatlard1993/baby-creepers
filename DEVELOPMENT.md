@@ -76,11 +76,12 @@ Without `-Ptest.level=full` only the smoke test does anything. Each test prints 
 - **InfectedGrassHatches**: a grass block, short grass, tall grass and a fourth plant are given quick infections. The fourth is mowed and its infection goes. The server sprints through the longest wait (`/tick sprint`). The grass block is dirt, the plants are gone, the ground under the short grass is still grass, and three babies stand there at half scale, 10 health and half again as fast.
 
 - **EggsHatchBabies**: in survival, a named creeper egg on a grown creeper hatches one named baby with its model and uses one egg; on a baby it hatches another; a zombie egg hatches nothing.
-- **BabiesLookLikeBabies**: on the test's own Pandorical client, the baby's model, posed as the game poses it, is drawn at scale 1, 14/16 of a block tall with a 6/16 head; a grown creeper at half scale (what a vanilla client draws) measures a 4/16 head, so the check can tell them apart. It takes a picture, `baby-creeper-model`, of a grown creeper and a baby side by side, into the run's `screenshots/`.
+- **BabiesLookLikeBabies**: on the test's own Pandorical client, the baby's model, posed as the game poses it, is drawn at scale 1, 14/16 of a block tall with a 6/16 head; a grown creeper at half scale (what a vanilla client draws) measures a 4/16 head, so the check can tell them apart. With `-Ppictures` it takes a picture, `baby-creeper-model`, of a grown creeper and a baby side by side, into the run's `screenshots/`.
 
 - **DormantGrassWaitsForNight**: a dormant infection taken by day waits through the day, notices midnight, and hatches that night; one taken at midnight lets that night pass, starts waiting at morning, and goes back to waiting when morning returns before it hatches (`/time set` standing in for sleep), then hatches the next night.
 - **BabiesGrowUp**: a baby forty ticks short of grown grows up: full scale, 20 max health with its half health kept as half, a grown pace, no model, no attachment. A dandelion locks one (used up, persistent, cooldown honoured) and it stays a baby; a baby under a one-high ceiling waits. A second dandelion and a removed ceiling let both grow.
 - **FriendlyBabies**: a survival player stands between a dandelion baby and an ordinary one and hits the dandelion one. The ordinary one targets them (the control); the friendly one neither targets them nor swells. A second dandelion and it hunts them again.
+- **Showcase**: with `-Ppictures` only, the readme's picture: a grown creeper and three babies in a generated meadow, a spore cloud behind them, kept in `screenshots/creeper-family.png` (run `mc-shots` over it before it is committed).
 
 ## What to check by hand
 

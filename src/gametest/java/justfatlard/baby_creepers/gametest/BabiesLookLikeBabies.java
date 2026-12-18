@@ -12,6 +12,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -87,8 +88,13 @@ public final class BabiesLookLikeBabies implements FabricClientGameTest {
 			});
 			check(measured.isEmpty(), measured);
 
-			Pictures.look(server, Vec3.atBottomCenterOf(base).add(0, 0.6, 3.4), Vec3.atBottomCenterOf(base).add(0, 0.6, 0));
-			System.out.println("[baby-creepers test] picture " + Pictures.shoot(context, connection, "baby-creeper-model").toAbsolutePath());
+			// With -Ppictures, left in the run folder for looking over the model; the readme's picture is Showcase's.
+			if (Pictures.wanted()) {
+				Pictures.look(server, Vec3.atBottomCenterOf(base).add(0, 0.6, 3.4), Vec3.atBottomCenterOf(base).add(0, 0.6, 0));
+				Pictures.settle(context, connection);
+				System.out.println("[baby-creepers test] picture " + context.takeScreenshot(TestScreenshotOptions.of("baby-creeper-model")
+					.withSize(Pictures.WIDTH, Pictures.HEIGHT).disableCounterPrefix()).toAbsolutePath());
+			}
 		}
 		Kit.passed("BabiesLookLikeBabies");
 	}
