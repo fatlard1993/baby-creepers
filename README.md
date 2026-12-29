@@ -26,7 +26,7 @@ A baby creeper is shaped like a baby: a big head on a short body and stubby legs
 
 ## For server owners
 
-Server-side, with [Fabric API](https://modrinth.com/mod/fabric-api) and [Pandorical](https://github.com/fatlard1993/pandorical). Every client sees it, vanilla included.
+Server-side, with [Fabric API](https://modrinth.com/mod/fabric-api) and [Pandorical](https://github.com/fatlard1993/pandorical). Players need Pandorical on their own game as well: a server running it turns away a Java game without it.
 
 ### None of it is new
 
