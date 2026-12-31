@@ -4,6 +4,7 @@ import justfatlard.pandorical.api.PandoricalApi;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.world.entity.monster.Creeper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,6 +29,8 @@ public class Main implements ModInitializer {
 			if (entity instanceof Creeper creeper) BabyCreepers.applySize(creeper);
 		});
 		ServerTickEvents.END_LEVEL_TICK.register(level -> Infection.of(level).tick(level));
+
+		if (FabricLoader.getInstance().isModLoaded("block-tip")) CreeperTips.register();
 
 		LOGGER.info("[{}] Creepers spore, one grass in {} infected", MOD_ID, Math.round(1F / Spores.INFECT_CHANCE));
 	}
