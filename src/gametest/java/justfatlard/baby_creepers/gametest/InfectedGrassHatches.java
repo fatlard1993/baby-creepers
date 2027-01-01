@@ -1,6 +1,7 @@
 package justfatlard.baby_creepers.gametest;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 import justfatlard.baby_creepers.BabyCreepers;
 import justfatlard.baby_creepers.Infection;
@@ -8,6 +9,7 @@ import justfatlard.pandorical.gametest.Smoke;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Creeper;
@@ -21,20 +23,18 @@ import static justfatlard.baby_creepers.gametest.Kit.check;
 /**
  * Infected grass comes due: a grass block is eaten to dirt, short and tall grass are eaten away,
  * each leaves a baby creeper of the right size, health and speed, and grass mowed first leaves none.
- * The wait is minutes, so the server sprints through it.
+ * The wait is one to three minutes, and the world's clock is moved on past it.
  */
 public final class InfectedGrassHatches implements FabricClientGameTest {
 
 	private static final int HALF = 4;
-	/** The longest an infection can wait, and a little over. */
-	private static final int SPRINT = Infection.HATCH_MIN + Infection.HATCH_SPREAD + 200;
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		Smoke.run(context, Kit.MOD_ID, session -> {
 			Kit.prepare(session);
 			Kit.command(session, "time set day");
-			// No random ticks: a grass block eaten to dirt early in the sprint would otherwise be grown
+			// No random ticks: a grass block eaten to dirt would otherwise be grown
 			// back over by the grass beside it before the last infection hatched.
 			Kit.command(session, "gamerule random_tick_speed 0");
 			BlockPos center = Kit.ask(session, server -> Kit.meadow(session, server.overworld(), -16, HALF));
@@ -64,17 +64,14 @@ public final class InfectedGrassHatches implements FabricClientGameTest {
 			check(!Kit.ask(session, server -> Infection.of(server.overworld()).isInfected(mowed)),
 				"mowed grass is still infected");
 
-			Kit.command(session, "tick sprint " + SPRINT);
-			boolean hatched = false;
-			for (int wait = 0; wait < 300 && !hatched; wait++) {
-				session.waitTicks(20);
-				hatched = Kit.ask(session, server -> {
-					Infection infection = Infection.of(server.overworld());
-					return !infection.isInfected(grassBlock) && !infection.isInfected(shortGrass) && !infection.isInfected(tallGrass);
-				});
-			}
-			Kit.command(session, "tick sprint stop");
-			check(hatched, "nothing hatched in " + SPRINT + " ticks");
+			// Just short of the shortest wait, and then just past the longest.
+			Kit.later(session, Infection.HATCH_MIN - 100);
+			session.waitTicks(25);
+			check(Kit.ask(session, server -> infected(server, grassBlock, shortGrass, tallGrass)) == 3, "some of it hatched within the minute");
+			Kit.later(session, Infection.HATCH_SPREAD + 100);
+			session.waitTicks(25);
+			int left = Kit.ask(session, server -> infected(server, grassBlock, shortGrass, tallGrass));
+			check(left == 0, left + " of three have not hatched after three minutes");
 
 			String result = Kit.ask(session, server -> {
 				ServerLevel level = server.overworld();
@@ -97,6 +94,11 @@ public final class InfectedGrassHatches implements FabricClientGameTest {
 			System.out.println("[baby-creepers test] hatched: " + result);
 		});
 		Kit.passed("InfectedGrassHatches");
+	}
+
+	private static int infected(MinecraftServer server, BlockPos... grass) {
+		Infection infection = Infection.of(server.overworld());
+		return (int) Stream.of(grass).filter(infection::isInfected).count();
 	}
 
 	private static boolean near(double actual, double expected) {

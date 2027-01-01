@@ -1,5 +1,6 @@
 package justfatlard.baby_creepers.gametest;
 
+import net.minecraft.world.level.storage.ServerLevelData;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 
@@ -80,5 +81,13 @@ final class Kit {
 
 	static void check(boolean holds, String otherwise) {
 		if (!holds) throw new AssertionError(otherwise);
+	}
+
+	/** So many ticks on by the world's clock, which is the one an infection waits by; nothing else has gone by. */
+	static void later(Smoke.Session session, int ticks) {
+		session.onServer(server -> {
+			ServerLevel level = server.overworld();
+			((ServerLevelData) level.getLevelData()).setGameTime(level.getGameTime() + ticks);
+		});
 	}
 }

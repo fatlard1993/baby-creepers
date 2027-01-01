@@ -41,8 +41,11 @@ public final class DormantGrassWaitsForNight implements FabricClientGameTest {
 				Infection.of(level).infect(level, byDay, true);
 			});
 			check(clock(session, byDay) == Clock.WAIT_NIGHT, "taken by day, it does not wait for night: " + clock(session, byDay));
-			session.waitTicks(40);
-			check(clock(session, byDay) == Clock.WAIT_NIGHT, "a dormant infection moved on by day: " + clock(session, byDay));
+			for (int look = 0; look < 8; look++) {
+				session.waitTicks(5);
+				Clock now = clock(session, byDay);
+				check(now == Clock.WAIT_NIGHT, "a dormant infection moved on by day: " + now);
+			}
 
 			Kit.command(session, "time set midnight");
 			waitFor(session, byDay, c -> c == Clock.NIGHT, 30, "dark came and it did not notice");
@@ -50,9 +53,8 @@ public final class DormantGrassWaitsForNight implements FabricClientGameTest {
 			check(clock(session, byNight) == Clock.WAIT_DAY, "taken at night, it does not let the night pass: " + clock(session, byNight));
 
 			// This night: the day one hatches, the night one does not.
-			Kit.command(session, "tick sprint " + (Infection.NIGHT_SPREAD + 200));
-			waitFor(session, byDay, c -> c == null, 300, "the day one did not hatch that night");
-			Kit.command(session, "tick sprint stop");
+			Kit.later(session, Infection.NIGHT_SPREAD);
+			waitFor(session, byDay, c -> c == null, 10, "the day one did not hatch that night");
 			check(clock(session, byNight) == Clock.WAIT_DAY, "the night one hatched the night it was taken: " + clock(session, byNight));
 			check(babies(session, center) == 1, "expected one baby, found " + babies(session, center));
 
@@ -69,9 +71,9 @@ public final class DormantGrassWaitsForNight implements FabricClientGameTest {
 
 			if (slept != null) {
 				Kit.command(session, "time set midnight");
-				Kit.command(session, "tick sprint " + (Infection.NIGHT_SPREAD + 200));
-				waitFor(session, byNight, c -> c == null, 300, "the night one did not hatch the next night");
-				Kit.command(session, "tick sprint stop");
+				waitFor(session, byNight, c -> c != Clock.WAIT_NIGHT, 30, "dark came again and the night one did not notice");
+				Kit.later(session, Infection.NIGHT_SPREAD);
+				waitFor(session, byNight, c -> c == null, 10, "the night one did not hatch the next night");
 			}
 			check(babies(session, center) == 2, "expected two babies, found " + babies(session, center));
 		});
